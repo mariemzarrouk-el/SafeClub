@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeClub - Trésorerie Sécurisée</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+    <header>
+        <h1>SafeClub</h1>
+        <p>Trésorerie Sécurisée du Club Étudiant</p>
+    </header>
+
+    <main>
+        <section id="wallet-section">
+            <h2>Portefeuille</h2>
+            <button id="connectWalletBtn">Connecter MetaMask</button>
+            <p id="accountAddress">Non connecté</p>
+        </section>
+
+        <section id="treasury-section">
+            <h2>Coffre-fort</h2>
+            <p>Solde actuel : <span id="balance">Chargement...</span> ETH</p>
+            <button id="depositBtn">Déposer 1 ETH</button>
+        </section>
+
+        <section id="create-proposal-section"
+            style="margin-bottom: 2rem; border-bottom: 1px solid #333; padding-bottom: 1rem;">
+            <h2>Nouvelle Proposition</h2>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 400px;">
+                <input type="text" id="propRecipient" placeholder="Adresse Bénéficiaire (0x...)"
+                    style="padding: 0.5rem;">
+                <input type="number" id="propAmount" placeholder="Montant (ETH)" step="0.01" style="padding: 0.5rem;">
+                <input type="text" id="propDesc" placeholder="Description (ex: Achat matériel)"
+                    style="padding: 0.5rem;">
+                <input type="number" id="propDuration" placeholder="Durée (en secondes, ex: 86400 pour 1 jour)"
+                    value="600" style="padding: 0.5rem;">
+                <button id="createProposalBtn" style="background: #3b82f6; color: white; padding: 0.5rem;">Créer
+                    Proposition</button>
+            </div>
+        </section>
+
+        <section id="proposals-section">
+            <h2>Propositions de Dépenses</h2>
+            <button id="refreshProposalsBtn">Rafraîchir</button>
+            <ul id="proposalsList">
+                <!-- Les propositions seront ajoutées ici par JavaScript -->
+            </ul>
+        </section>
+
+        <section id="admin-section" style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 1rem;">
+            <h2>Panneau Administration</h2>
+            <div style="margin-bottom: 1rem;">
+                <input type="text" id="newMemberAddress" placeholder="Adresse (0x...)"
+                    style="padding: 0.5rem; width: 300px;">
+                <button id="addMemberBtn" style="background: #10b981;">Ajouter Membre</button>
+                <button id="removeMemberBtn" style="background: #ef4444;">Retirer Membre</button>
+            </div>
+            <h3>Liste des Membres</h3>
+            <button id="refreshMembersBtn">Rafraîchir Liste</button>
+            <ul id="membersList"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Interface pour le projet SafeClub</p>
+    </footer>
+
+    <script src="ethers-lib.js" onerror="alert('Failed to load ethers library')"></script>
+    <script src="app.js?v=6"></script>
+</body>
+
+</html>
